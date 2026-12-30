@@ -1,0 +1,51 @@
+# One step for `cheapshot call --step examples/delivery-note --form new`: what a delivery note says was delivered.
+step: delivery-note           # its name, under which --store keeps the answers
+tier: extraction              # the line-up file says which model serves it
+
+version: 1                    # raised by hand to keep a change to a text or to output.json, then `cheapshot seal`
+
+forms:
+  new:
+    prompt: [prompt.md, new.md]   # the first text of the call, joined with a blank line; the input is the second
+    input: input.new.json         # every input is checked against this before a call
+
+answer: output.json               # the model is held to this shape, and every answer is checked against it
+
+# One more call when an answer is unreadable, breaks output.json or fails a check marked `on_fail: retry`.
+retry:
+  text: retry.md
+  times: 1
+
+checks:
+  - name: every line of the order is answered
+    on_fail: retry
+    each: input.order[].id
+    must:
+      in: lines[].order_line
+
+  - name: every line answered is a line of the order
+    on_fail: retry
+    each: lines[]
+    must:
+      order_line:
+        in: input.order[].id
+
+  - name: no line is answered twice
+    on_fail: retry
+    count: lines[]
+    per: order_line
+    is: {max: 1}
+
+  - name: a line that is short or damaged says what happened, and a complete one says nothing
+    on_fail: record
+    each: lines[]
+    must:
+      one_of:
+        - {state: {equals: complete}, remark: empty}
+        - {state: {in: [short, damaged]}, remark: not_empty}
+
+  - name: the words quoted are in the note
+    on_fail: record
+    each: lines[first_words=not_empty]
+    must:
+      find_quote: {first_words: first_words, last_words: last_words, in: input.note}

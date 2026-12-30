@@ -1,0 +1,36 @@
+{
+ "type": "object",
+ "properties": {
+  "plants": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "plant": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string"
+     },
+     "first_words": {
+      "type": "string"
+     },
+     "last_words": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "plant",
+     "state",
+     "first_words",
+     "last_words"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "plants"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,35 @@
+{{define "page" -}}
+*This page is written by `cheapshot test --write` from the files of this folder. Change those, not this page.*
+
+# {{.Name}}
+
+{{.Decides}}
+{{with .About}}
+{{.}}
+{{end}}
+{{- range .Steps}}
+## {{.Number}}. {{.Title}}
+
+{{if .Rule}}A fixed rule{{else if .Prompt}}A model, by the prompt [{{.Prompt}}]({{.Link}}/){{else}}Printed by the layout [{{.Layout}}]({{.Link}}){{end}}
+{{- with .OnlyWhen}}, only when {{.}}{{end}}.
+
+- Reads: {{names .Reads}}
+- Writes: {{names .Writes}}
+{{if .Input}}
+What it is given:
+{{end}}
+{{- template "rule" .Calls}}
+{{- if .HeldTo}}
+The model's answer is held to these fixed rules:
+{{range .HeldTo}}{{template "rule" .}}{{end}}
+{{- end}}
+{{- end}}
+{{- end}}
+
+{{define "rule"}}
+> {{.Sentence}}
+{{end}}
+
+{{define "legend" -}}
+Blue boxes are model prompts; dashed boxes are steps handled outside this project. The fixed rules that run between prompts are documented in each workflow's `README.md`.
+{{- end}}

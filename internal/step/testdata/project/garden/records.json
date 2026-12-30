@@ -1,0 +1,196 @@
+{
+ "type": "object",
+ "properties": {
+  "beds": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "id",
+     "name"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "notes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "bed": {
+      "type": "integer"
+     },
+     "text": {
+      "type": "string"
+     },
+     "unread": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "bed",
+     "text",
+     "unread"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "logs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "bed": {
+      "type": "integer"
+     },
+     "plants": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "plant": {
+         "type": "string"
+        },
+        "state": {
+         "type": "string"
+        },
+        "quote": {
+         "type": "string"
+        }
+       },
+       "required": [
+        "plant",
+        "state",
+        "quote"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "bed",
+     "plants"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "sheet": {
+   "type": "object",
+   "properties": {
+    "texts": {
+     "type": "object",
+     "properties": {
+      "sheet": {
+       "type": "string"
+      },
+      "kinds": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "sheet",
+      "kinds"
+     ],
+     "additionalProperties": false
+    },
+    "update_texts": {
+     "type": "object",
+     "properties": {
+      "sheet": {
+       "type": "string"
+      },
+      "kinds": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "sheet",
+      "kinds"
+     ],
+     "additionalProperties": false
+    },
+    "new": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "changed": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "gone": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   },
+   "required": [
+    "texts",
+    "update_texts",
+    "new",
+    "changed",
+    "gone"
+   ],
+   "additionalProperties": false
+  },
+  "last_sheet": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "bed": {
+      "type": "integer"
+     },
+     "plant": {
+      "type": "string"
+     },
+     "state": {
+      "type": "string"
+     },
+     "quote": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "list": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "bed",
+     "plant",
+     "state",
+     "quote",
+     "name",
+     "list"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "advice": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "beds",
+  "notes",
+  "logs",
+  "sheet",
+  "last_sheet",
+  "advice"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,27 @@
+{
+ "type": "object",
+ "properties": {
+  "instructions": {"type": "string"},
+  "kinds": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {"name": {"type": "string"}, "class": {"type": "string"}, "what": {"type": "string"}},
+    "required": ["name", "class", "what"],
+    "additionalProperties": false
+   }
+  },
+  "input": {"type": ["object", "array", "string", "number", "boolean", "null"], "description": "What the answer was made from."},
+  "items": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {"item": {"type": "string"}, "content": {"type": ["object", "array", "string", "number", "boolean", "null"]}},
+    "required": ["item", "content"],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": ["instructions", "kinds", "input", "items"],
+ "additionalProperties": false
+}

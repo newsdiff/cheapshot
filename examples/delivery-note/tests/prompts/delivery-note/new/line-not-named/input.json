@@ -1,0 +1,7 @@
+{
+  "order": [
+    {"id": "o1", "goods": "6 garden chairs"},
+    {"id": "o2", "goods": "1 stone table"}
+  ],
+  "note": "One of the chairs has a cracked leg, we set it aside."
+}

@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "order": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "goods": {"type": "string"}
+        },
+        "required": ["id", "goods"],
+        "additionalProperties": false
+      }
+    },
+    "note": {"type": "string"}
+  },
+  "required": ["order", "note"],
+  "additionalProperties": false
+}

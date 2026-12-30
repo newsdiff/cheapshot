@@ -1,0 +1,122 @@
+{
+ "what": "The first walk.",
+ "of": "garden",
+ "given": {
+  "beds": [
+   {
+    "id": 1,
+    "name": "North wall"
+   },
+   {
+    "id": 2,
+    "name": "Gate"
+   }
+  ],
+  "notes": [
+   {
+    "bed": 1,
+    "text": "The beans are growing.",
+    "unread": true
+   },
+   {
+    "bed": 2,
+    "text": "Here the leeks are wilting.",
+    "unread": true
+   }
+  ],
+  "logs": [],
+  "last_sheet": [],
+  "advice": ""
+ },
+ "answers": [
+  {
+   "prompt": "read-bed",
+   "form": "new",
+   "item": {
+    "id": 1,
+    "name": "North wall"
+   },
+   "answer": {
+    "plants": [
+     {
+      "plant": "beans",
+      "state": "growing",
+      "first_words": "the beans",
+      "last_words": "growing"
+     }
+    ]
+   }
+  },
+  {
+   "prompt": "read-bed",
+   "form": "new",
+   "item": {
+    "id": 2,
+    "name": "Gate"
+   },
+   "answer": {
+    "plants": [
+     {
+      "plant": "leeks",
+      "state": "wilting",
+      "first_words": "the leeks",
+      "last_words": "wilting"
+     }
+    ]
+   }
+  },
+  {
+   "prompt": "advise",
+   "form": "only",
+   "answer": {
+    "advice": "Water the leeks. "
+   }
+  }
+ ],
+ "handed_back": {
+  "logs": [
+   {
+    "bed": 1,
+    "plants": [
+     {
+      "plant": "beans",
+      "state": "growing",
+      "quote": "The beans are growing"
+     }
+    ]
+   },
+   {
+    "bed": 2,
+    "plants": [
+     {
+      "plant": "leeks",
+      "state": "wilting",
+      "quote": "the leeks are wilting"
+     }
+    ]
+   }
+  ],
+  "last_sheet": [
+   {
+    "bed": 1,
+    "plant": "beans",
+    "state": "growing",
+    "quote": "The beans are growing",
+    "name": "1.beans",
+    "list": "plants"
+   },
+   {
+    "bed": 2,
+    "plant": "leeks",
+    "state": "wilting",
+    "quote": "the leeks are wilting",
+    "name": "2.leeks!",
+    "list": "plants"
+   }
+  ],
+  "advice": "Water the leeks."
+ },
+ "second_run": {
+  "notes[].unread": false
+ }
+}

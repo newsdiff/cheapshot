@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "properties": {
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "order_line": {"type": "string", "description": "The id of the line of the order."},
+          "state": {"type": "string", "enum": ["complete", "short", "damaged"]},
+          "remark": {"type": "string"},
+          "first_words": {"type": "string"},
+          "last_words": {"type": "string"}
+        },
+        "required": ["order_line", "state", "remark", "first_words", "last_words"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["lines"],
+  "additionalProperties": false
+}

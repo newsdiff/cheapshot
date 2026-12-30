@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""Stands in for the claude command as a referee. says.json in the home folder holds, for each model, pairs of a text and
+the faults to name when the input has that text: the first that fits is the answer. A model or an input that is not there
+fails. Every call leaves a line in asked.jsonl beside it: the model, and what it was given."""
+import json
+import os
+import sys
+
+HOME = os.environ["HOME"]
+if "--version" in sys.argv:
+    sys.exit(print("1.2.3 (stand-in)"))
+model, given = sys.argv[sys.argv.index("--model") + 1], sys.stdin.read()
+with open(os.path.join(HOME, "asked.jsonl"), "a", encoding="utf-8") as asked:
+    asked.write(json.dumps([model, given]) + "\n")
+with open(os.path.join(HOME, "says.json"), encoding="utf-8") as says:
+    faults = next(faults for text, faults in json.load(says)[model] if text in given)
+print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "stop_reason": "end_turn", "result": "",
+                  "structured_output": {"faults": faults}}))

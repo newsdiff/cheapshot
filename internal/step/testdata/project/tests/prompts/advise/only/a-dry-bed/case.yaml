@@ -1,0 +1,11 @@
+case: a-dry-bed
+step: advise
+form: only
+data: invented
+language: en
+input: input.json
+fault: A dry bed is passed over because its plants still grow.
+expect:
+  - name: the leeks are watered
+    each: advice
+    must: {contains_any: [water]}

@@ -1,0 +1,8 @@
+step: look
+tier: judgement
+version: 1
+forms:
+  only: {prompt: [prompt.md], input: input.json}
+answer: output.json
+checks:
+  - {name: it is judged, on_fail: retry, count: 'is_sound', is: 1}

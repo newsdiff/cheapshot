@@ -1,0 +1,13 @@
+step: ruled
+tier: extraction
+version: 1
+forms:
+  strict: {prompt: [prompt.md], input: input.json}
+  noted: {prompt: [prompt.md], input: input.json}
+  broken: {prompt: [prompt.md], input: input.json}
+answer: output.json
+retry: {text: retry.md, times: 1}
+checks:
+  - {name: labels fit, form: strict, on_fail: retry, rule: labels_fit}
+  - {name: labels fit, form: noted, on_fail: record, rule: labels_fit}
+  - {name: labels fit, form: broken, on_fail: record, rule: warns}

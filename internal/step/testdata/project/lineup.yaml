@@ -1,0 +1,6 @@
+default: main
+lineups:
+  main: {extraction: small, judgement: small, look: big}
+profiles:
+  small: {maker: a, model: m-small, call: claude-command}
+  big:   {maker: b, model: m-big, call: claude-command}

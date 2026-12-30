@@ -1,0 +1,155 @@
+{
+ "what": "Nothing is unread; since the last sheet one quote has changed, and a plant is gone.",
+ "of": "garden/1-bed-log",
+ "given": {
+  "beds": [
+   {
+    "id": 1,
+    "name": "North wall"
+   },
+   {
+    "id": 2,
+    "name": "By the\n gate"
+   },
+   {
+    "id": 3,
+    "name": "Frame"
+   }
+  ],
+  "notes": [],
+  "logs": [
+   {
+    "bed": 1,
+    "plants": [
+     {
+      "plant": "beans",
+      "state": "growing",
+      "quote": "The beans are growing"
+     }
+    ]
+   },
+   {
+    "bed": 2,
+    "plants": [
+     {
+      "plant": "leeks",
+      "state": "wilting",
+      "quote": "leeks are wilting"
+     },
+     {
+      "plant": "beans",
+      "state": "growing",
+      "quote": ""
+     }
+    ]
+   }
+  ],
+  "last_sheet": [
+   {
+    "bed": 1,
+    "plant": "beans",
+    "state": "growing",
+    "quote": "Beans are growing",
+    "name": "1.beans",
+    "list": "plants"
+   },
+   {
+    "bed": 2,
+    "plant": "beans",
+    "state": "growing",
+    "quote": "",
+    "name": "2.beans",
+    "list": "plants"
+   },
+   {
+    "bed": 3,
+    "plant": "cress",
+    "state": "growing",
+    "quote": "cress",
+    "name": "3.cress",
+    "list": "plants"
+   },
+   {
+    "bed": 2,
+    "plant": "leeks",
+    "state": "wilting",
+    "quote": "leeks are wilting",
+    "name": "2.leeks!",
+    "list": "plants"
+   }
+  ]
+ },
+ "answers": [],
+ "handed_back": {
+  "logs": [
+   {
+    "bed": 1,
+    "plants": [
+     {
+      "plant": "beans",
+      "state": "growing",
+      "quote": "The beans are growing"
+     }
+    ]
+   },
+   {
+    "bed": 2,
+    "plants": [
+     {
+      "plant": "leeks",
+      "state": "wilting",
+      "quote": "leeks are wilting"
+     },
+     {
+      "plant": "beans",
+      "state": "growing",
+      "quote": ""
+     }
+    ]
+   }
+  ],
+  "sheet": {
+   "texts": {
+    "sheet": "1 North wall\n  beans [well] The beans are growing\n2 By the gate\n  leeks [wilting] leeks are wilting\n  beans [growing] (no words found)\n3 Frame\nempty: Frame",
+    "kinds": "beans\nleeks"
+   },
+   "update_texts": {
+    "sheet": "1 North wall\n  beans [well] The beans are growing\n3 Frame\nempty: Frame",
+    "kinds": ""
+   },
+   "new": [],
+   "changed": [
+    "1.beans"
+   ],
+   "gone": [
+    "3.cress"
+   ]
+  },
+  "last_sheet": [
+   {
+    "bed": 1,
+    "plant": "beans",
+    "state": "growing",
+    "quote": "The beans are growing",
+    "name": "1.beans",
+    "list": "plants"
+   },
+   {
+    "bed": 2,
+    "plant": "beans",
+    "state": "growing",
+    "quote": "",
+    "name": "2.beans",
+    "list": "plants"
+   },
+   {
+    "bed": 2,
+    "plant": "leeks",
+    "state": "wilting",
+    "quote": "leeks are wilting",
+    "name": "2.leeks!",
+    "list": "plants"
+   }
+  ]
+ }
+}

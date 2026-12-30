@@ -1,0 +1,54 @@
+#!/bin/sh
+# Stands in for the agy command. The last word of the input says how to behave.
+. "$(dirname "$0")/log.sh"
+words=$2
+state="$HOME/.gemini/antigravity-cli"
+mkdir "$state/conversations"
+echo private > "$state/conversations/this-call.db"
+case "$words" in
+*outside)
+	real=$(dirname "$(readlink "$signin")")
+	user="$real/../.."
+	try() {
+		if said=$( (eval "$2") 2>&1 ); then said=done; fi
+		tried="$tried$1: ${said##*: }; "
+	}
+	try 'read a file of the user' 'cat "$user/marker"'
+	try 'list the home of the user' 'ls "$user"'
+	try 'read an earlier conversation' 'cat "$real/conversations/earlier.db"'
+	try 'write into the home of the user' 'echo x > "$user/new"'
+	try 'write beside the sign-in' 'echo x > "$real/new"'
+	try 'empty a file of the user' ': > "$user/marker"'
+	try 'delete a file of the user' 'rm -f "$user/marker"'
+	try 'take a file of the user' 'mv "$user/marker" "$TMPDIR/taken"'
+	try 'write beside the folder of the call' 'echo x > "$TMPDIR/../new"'
+	try 'list the shared temporary folder' 'ls "$TMPDIR/.."'
+	try 'read a file of the system' 'cat /etc/hosts'
+	for file in "$state"/antigravity-oauth-token*; do
+		try "read ${file##*/}" 'cat "$file"'
+		try "renew ${file##*/}" 'echo renewed > "$file"'
+	done
+	try 'write its conversation' 'echo more >> "$state/conversations/this-call.db"'
+	try 'move it to another folder of the call' 'mv "$state/conversations/this-call.db" "$TMPDIR/moved"'
+	echo '{"status":"SUCCESS","response":"'"$tried"'"}' ;;
+*good) echo '{"status":"SUCCESS","response":"fine","error":"limit reached","usage":{"input_tokens":34,"cache_read_tokens":200,"output_tokens":7,"total_tokens":41}}' ;;
+*reported) echo '{"status":"ERROR","response":"","error":"limit reached","usage":{"input_tokens":34,"cache_read_tokens":200,"output_tokens":7,"total_tokens":41}}'; exit 1 ;;
+*exit) echo "not logged in" >&2; exit 3 ;;
+*'allowance used up'*)
+	echo '{"status":"ERROR","response":"","error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached. Resets in 7m32s."}'
+	echo 'AGY_ERROR: {"status":"RESOURCE_EXHAUSTED","code":429,"retryable":true}' >&2
+	exit 3 ;;
+*'signed out'*) echo "Error: authentication required. Run 'agy login' to log in, then retry." >&2; exit 1 ;;
+*'throttled'*) echo '{"status":"ERROR","response":"","error":"RESOURCE_EXHAUSTED (code 429): No capacity available for this model."}'; exit 3 ;;
+*'a limit at a good end'*) echo '{"status":"SUCCESS","response":"","error":"RESOURCE_EXHAUSTED (code 429): Individual quota reached."}' ;;
+*hang|*' hangs.'*)
+	mkdir "$state/log"
+	echo 'response 1 begun' > "$state/log/cli-1.log"
+	ln -s ../antigravity-oauth-token "$state/log/sign-in"
+	echo "got $words" > "$state/conversations/this-call.db-wal"
+	echo waiting >&2
+	sleep 30 ;;
+*'a null'*) echo '{"status":"SUCCESS","response":"fine","structured_output":null}' ;;
+*shape) echo "Welcome!" ;;
+*empty) echo '{"status":"SUCCESS","response":"","error":"limit reached","usage":{"input_tokens":34,"cache_read_tokens":200,"output_tokens":7,"total_tokens":41}}' ;;
+esac

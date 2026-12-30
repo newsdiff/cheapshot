@@ -1,0 +1,13 @@
+decides: What to do in the garden today.
+rules: rules/advice.py
+takes: [sheet, advice]
+gives: [advice]
+steps:
+  - title: Ask for advice when the sheet has changed
+    only_when: a line of the sheet is new, changed or gone
+    prompt: advise
+    input: advise_input
+    writes: answer
+  - title: Tidy the advice
+    rule: tidy_advice
+    writes: advice

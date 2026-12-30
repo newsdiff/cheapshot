@@ -1,0 +1,25 @@
+step: referee
+tier: judgement
+reads_raw_articles: true
+version: 1
+forms:
+  only: {prompt: [prompt.md], input: input.json}
+answer: output.json
+retry: {text: retry.md, times: 1}
+checks:
+  - name: every item is one that was given, or empty
+    on_fail: retry
+    each: faults[].item
+    must: {in: ["", "input.items[].item"]}
+  - name: every kind is one that was given
+    on_fail: retry
+    each: faults[].kind
+    must: {in: "input.kinds[].name"}
+  - name: the rule quoted stands in the instructions
+    on_fail: retry
+    each: faults[]
+    must: {find_quote: {first_words: rule.first_words, last_words: rule.last_words, in: input.instructions}}
+  - name: every name in about stands in the input
+    on_fail: retry
+    each: faults[].about[]
+    must: {stands_in: input.input}

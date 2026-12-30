@@ -1,0 +1,12 @@
+{
+ "type": "object",
+ "properties": {
+  "is_sound": {
+   "type": "boolean"
+  }
+ },
+ "required": [
+  "is_sound"
+ ],
+ "additionalProperties": false
+}

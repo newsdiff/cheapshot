@@ -1,0 +1,19 @@
+{
+ "type": "object",
+ "properties": {
+  "sheet": {
+   "type": "string"
+  },
+  "gone": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "required": [
+  "sheet",
+  "gone"
+ ],
+ "additionalProperties": false
+}

@@ -1,0 +1,8 @@
+- retry: {text: shared/retry.md, times: 1}
+- private: Walking the garden
+- chain: garden
+  workflows: [garden/1-bed-log, garden/2-advice]
+  gives: [logs, last_sheet, advice]
+- workflow: afterwards/3-second-look
+  only_when: there is advice
+- private: Working in the garden

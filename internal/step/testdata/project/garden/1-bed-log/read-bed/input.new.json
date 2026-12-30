@@ -1,0 +1,29 @@
+{
+ "type": "object",
+ "properties": {
+  "bed": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "integer"
+    },
+    "name": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "id",
+    "name"
+   ],
+   "additionalProperties": false
+  },
+  "note": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "bed",
+  "note"
+ ],
+ "additionalProperties": false
+}

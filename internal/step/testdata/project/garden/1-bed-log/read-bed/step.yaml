@@ -1,0 +1,16 @@
+step: read-bed
+tier: extraction
+reads_raw_articles: true
+version: 1
+forms:
+  new: {prompt: [prompt.md], input: input.new.json}
+  update: {prompt: [prompt.md], input: input.update.json}
+answer: output.json
+retry: {text: retry.md, times: 1}
+checks:
+  - {name: a plant grows or wilts, on_fail: retry, each: 'plants[].state', must: {in: [growing, wilting]}}
+  - name: the words are in the note
+    on_fail: record
+    each: plants[]
+    must: {find_quote: {first_words: first_words, last_words: last_words, in: input.note}}
+    write_into: quote

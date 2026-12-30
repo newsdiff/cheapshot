@@ -1,0 +1,93 @@
+{
+ "what": "The gate is gone, and a plant is new.",
+ "of": "garden",
+ "carried_from": "garden-first",
+ "given": {
+  "beds": [
+   {
+    "id": 1,
+    "name": "North wall"
+   }
+  ],
+  "notes": [
+   {
+    "bed": 1,
+    "text": "The beans are growing.",
+    "unread": false
+   },
+   {
+    "bed": 1,
+    "text": "Now cress is growing.",
+    "unread": true
+   }
+  ]
+ },
+ "answers": [
+  {
+   "prompt": "read-bed",
+   "form": "update",
+   "item": {
+    "id": 1,
+    "name": "North wall"
+   },
+   "answer": {
+    "plants": [
+     {
+      "plant": "cress",
+      "state": "growing",
+      "first_words": "cress is",
+      "last_words": "growing"
+     }
+    ]
+   }
+  },
+  {
+   "prompt": "advise",
+   "form": "only",
+   "answer": {
+    "advice": "Sow more cress."
+   }
+  }
+ ],
+ "handed_back": {
+  "logs": [
+   {
+    "bed": 1,
+    "plants": [
+     {
+      "plant": "beans",
+      "state": "growing",
+      "quote": "The beans are growing"
+     },
+     {
+      "plant": "cress",
+      "state": "growing",
+      "quote": "cress is growing"
+     }
+    ]
+   }
+  ],
+  "last_sheet": [
+   {
+    "bed": 1,
+    "plant": "beans",
+    "state": "growing",
+    "quote": "The beans are growing",
+    "name": "1.beans",
+    "list": "plants"
+   },
+   {
+    "bed": 1,
+    "plant": "cress",
+    "state": "growing",
+    "quote": "cress is growing",
+    "name": "1.cress",
+    "list": "plants"
+   }
+  ],
+  "advice": "Sow more cress."
+ },
+ "second_run": {
+  "notes[].unread": false
+ }
+}

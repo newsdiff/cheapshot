@@ -1,0 +1,28 @@
+name: E2E
+
+# Started by hand alone, because it asks a paid service. It needs the repository secret OPENAI_API_KEY; without it the
+# test skips itself and the job is green without having tested anything.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  e2e:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Build
+        run: go build -ldflags "-s -w" -o cheapshot ./cmd/cheapshot
+
+      - name: Run E2E tests
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          CHEAPSHOT_BIN: ${{ github.workspace }}/cheapshot
+        run: go test -tags e2e -v -count=1 ./e2e/...

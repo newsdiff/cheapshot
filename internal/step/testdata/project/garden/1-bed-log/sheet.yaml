@@ -1,0 +1,40 @@
+# The sheet: every bed with its plants, and the names of the plants.
+reads:
+  beds: [id, name]
+  plants: [bed, plant, state, quote]
+sets:
+  healthy: plants[state=growing]
+statements:
+  - of: healthy
+    name: "{bed}.{plant}"
+    changed_by: [quote]
+    on_update: {send: sheet, only: "beds[id={bed}]"}
+  - of: plants[state=wilting]
+    name: "{bed}.{plant}!"
+    changed_by: [quote]
+    on_update: {send: kinds}
+texts:
+  sheet:
+    - each: beds[]
+      as: bed
+      line: "{bed.id} {bed.name}"
+      blocks:
+        - each: plants[bed={bed.id}]
+          as: entry
+          line: "  {entry.plant} [{mood}] {entry.quote|(no words found)}"
+          slots: moods
+    - each: beds[]
+      as: bed
+      where: {has_none: "plants[bed={bed.id}]"}
+      line: "empty: {bed.name}"
+  kinds:
+    - each: plants[]
+      as: entry
+      once_per: [plant]
+      line: "{entry.plant}"
+parts:
+  moods:
+    mood:
+      - when: {state: {equals: growing}, quote: not_empty}
+        text: well
+      - text: "{entry.state}"

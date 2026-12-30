@@ -1,0 +1,6 @@
+weights: {heavy: 10, medium: 3, light: 1}
+kinds:
+  dry-bed-passed-over: {class: heavy, charged_to: [advise], found_by: [key, referee], what: A dry bed is passed over.}
+  left-out: {class: medium, charged_to: all, found_by: [key, referee], what: Something the sheet says is left out.}
+  too-long: {class: light, charged_to: [advise], found_by: [key, referee], what: The advice is too long.}
+  not-named: {class: heavy, charged_to: [advise], found_by: [key, referee], form: missed, what: One bed that needs water is not named.}

@@ -1,0 +1,23 @@
+{
+ "type": "object",
+ "properties": {
+  "beds": {"$ref": "afterwards/3-second-look/look/input.json#/properties/beds"},
+  "advice": {"$ref": "afterwards/3-second-look/look/input.json#/properties/advice"},
+  "verdict": {
+   "type": "object",
+   "properties": {
+    "is_sound": {"$ref": "afterwards/3-second-look/look/output.json#/properties/is_sound"}
+   },
+   "required": [
+    "is_sound"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "required": [
+  "beds",
+  "advice",
+  "verdict"
+ ],
+ "additionalProperties": false
+}

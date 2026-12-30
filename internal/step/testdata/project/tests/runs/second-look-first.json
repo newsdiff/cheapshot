@@ -1,0 +1,27 @@
+{
+ "what": "The advice is looked at.",
+ "of": "afterwards/3-second-look",
+ "given": {
+  "beds": [
+   {
+    "id": 1,
+    "name": "North wall"
+   }
+  ],
+  "advice": "Water the leeks."
+ },
+ "answers": [
+  {
+   "prompt": "look",
+   "form": "only",
+   "answer": {
+    "is_sound": true
+   }
+  }
+ ],
+ "handed_back": {
+  "verdict": {
+   "is_sound": true
+  }
+ }
+}

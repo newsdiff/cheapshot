@@ -1,0 +1,12 @@
+{
+ "type": "object",
+ "properties": {
+  "advice": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "advice"
+ ],
+ "additionalProperties": false
+}

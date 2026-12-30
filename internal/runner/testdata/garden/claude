@@ -1,0 +1,67 @@
+#!/usr/bin/env python3
+"""Stands in for the claude command, and for agy: reads a bed's note, or gives advice. It logs its process and every input
+it was given in the file of agy's sign-in, which a fenced command may write too. A smudged note is misread once, a torn one
+until the log says glued. A slow note takes a second, a lost one
+fails, and at a barred one the allowance is used up. One of a bed asleep takes half a minute until the log says woken: claude writes it out before, agy keeps it in its
+home. It reports what a note used, as claude what it cost, and of advice neither."""
+import json
+import os
+import re
+import sys
+import time
+
+LOG = os.path.join(os.environ["HOME"], ".gemini/antigravity-cli/antigravity-oauth-token")
+IS_AGY = "--agent" in sys.argv
+
+
+def log(line):
+    with open(LOG, "a", encoding="utf-8") as out:
+        out.write(line + "\n")
+
+
+if "--version" in sys.argv:
+    log("version")
+    sys.exit(print("1.2.3 (stand-in)"))
+given = json.loads(sys.argv[sys.argv.index("-p") + 1]) if IS_AGY else json.load(sys.stdin)
+log(f"{os.getpid()} {os.getpgrp()} {json.dumps(given)}")
+if "note" in given:
+    time.sleep(1 if "Slow" in given["note"] else 0)
+    if "Lost" in given["note"]:
+        sys.exit("the note is gone")
+    if "Barred" in given["note"]:
+        if IS_AGY:
+            print(json.dumps({"status": "ERROR", "error": "Individual quota reached."}))
+        else:
+            print(json.dumps({"type": "assistant", "error": "rate_limit"}))
+            print(json.dumps({"type": "result", "subtype": "success", "is_error": True, "result": "You've hit your weekly limit"}))
+        sys.exit(1)
+    with open(LOG, encoding="utf-8") as lines:
+        said = lines.readlines()
+    is_torn = "torn" in given["note"] and "glued\n" not in said
+    if "Asleep" in given["note"] and "woken\n" not in said:
+        if IS_AGY:
+            home = os.path.dirname(LOG)
+            for folder, text in ("log", "response 1 begun\n"), ("conversations", given["note"]):
+                os.mkdir(os.path.join(home, folder))
+                with open(os.path.join(home, folder, "of-this-call"), "w", encoding="utf-8") as kept:
+                    kept.write(text)
+        else:
+            print(json.dumps({"type": "user", "text": given["note"]}), flush=True)
+        time.sleep(30)
+    is_misread = is_torn or ("smudged" in given["note"] and "last_answer" not in given)
+    found = re.findall(r"(\w+) (is|are) (growing|wilting)", given["note"])
+    answer = {"plants": [{"plant": plant, "state": "unreadable" if is_misread else state,
+                          "first_words": f"{plant} {verb}", "last_words": state} for plant, verb, state in found]}
+elif "sheet" in given:
+    answer = {"advice": "Water them."}
+else:
+    answer = {"is_sound": True}
+is_retry = "last_answer" in given
+used = {"usage": {"input_tokens": 40 if is_retry else 30, "output_tokens": 7}} if "note" in given else {}
+if IS_AGY:
+    print(json.dumps({"status": "SUCCESS", "response": "", "structured_output": answer} | used))
+else:
+    print(json.dumps({"type": "system", "model": "stand-in-1"}))
+    cost = {"total_cost_usd": 0.02 if is_retry else 0.01} if used else {}
+    print(json.dumps({"type": "result", "subtype": "success", "is_error": False, "stop_reason": "end_turn",
+                      "result": "", "structured_output": answer} | used | cost))

@@ -1,0 +1,21 @@
+{
+ "type": "object",
+ "properties": {
+  "bed": {"$ref": "input.new.json#/properties/bed"},
+  "note": {
+   "type": "string"
+  },
+  "kept": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ },
+ "required": [
+  "bed",
+  "note",
+  "kept"
+ ],
+ "additionalProperties": false
+}

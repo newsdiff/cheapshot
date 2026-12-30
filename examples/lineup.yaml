@@ -1,0 +1,18 @@
+# Line-ups for `cheapshot call` and `cheapshot rank`: scripts name a tier, extraction or judgement, and this file says
+# which model serves it. `call` uses the default line-up or the one --use names; `rank` compares them all. A line-up may also
+# give a profile to one prompt by its name, which goes before the prompt's tier: {..., delivery-note: local}.
+# Another file can build on this one: `from: lineup.yaml` at its top takes over all that stands here, and it adds its own.
+default: claude
+lineups:
+  claude: {extraction: careful, judgement: careful}
+  hosted: {extraction: hosted, judgement: hosted}
+  local:  {extraction: local, judgement: local}
+
+# A profile is one way of reaching one model. `maker` is who made it: a ranking page needs it. `settings`
+# go into every request to a service or a server, {settings: {temperature: 0}}, and to a command as its flags,
+# {settings: {effort: low}}.
+profiles:
+  careful: {maker: anthropic, model: claude-haiku-4-5-20251001, call: claude-command}
+  hosted:  {maker: openai, model: gpt-4.1-nano, call: openai-service, connection: openai}
+  # my-server is a provider in ~/.cheapshot/config.yaml, with its base_url.
+  local:   {maker: meta, model: "llama3:8b-instruct", call: openai-compatible, connection: my-server}

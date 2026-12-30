@@ -1,0 +1,38 @@
+{
+ "what": "The sheet has changed.",
+ "of": "garden/2-advice",
+ "given": {
+  "sheet": {
+   "texts": {
+    "sheet": "1 North wall\n  beans [well] The beans are growing\n2 Gate\n  leeks [wilting] the leeks are wilting",
+    "kinds": "beans\nleeks"
+   },
+   "update_texts": {
+    "sheet": "1 North wall\n  beans [well] The beans are growing",
+    "kinds": "beans\nleeks"
+   },
+   "new": [
+    "1.beans",
+    "2.leeks!"
+   ],
+   "changed": [],
+   "gone": []
+  },
+  "advice": ""
+ },
+ "answers": [
+  {
+   "prompt": "advise",
+   "form": "only",
+   "answer": {
+    "advice": "Water the leeks. "
+   }
+  }
+ ],
+ "handed_back": {
+  "advice": "Water the leeks."
+ },
+ "second_run": {
+  "sheet.new": []
+ }
+}

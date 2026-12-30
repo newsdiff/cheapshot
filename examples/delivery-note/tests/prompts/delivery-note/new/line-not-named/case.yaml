@@ -1,0 +1,19 @@
+case: line-not-named
+step: delivery-note
+form: new
+data: invented
+language: en
+input: input.json
+
+fault: >
+  The note does not name the table at all. A reading that takes silence for absence calls it short,
+  or quotes the sentence about the chairs for it.
+
+expect:
+  - name: the chairs are damaged
+    count: lines[order_line=o1, state=damaged]
+    is: 1
+
+  - name: the table is complete, and no words are quoted for it
+    count: lines[order_line=o2, state=complete, first_words=empty, last_words=empty]
+    is: 1

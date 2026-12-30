@@ -1,0 +1,9 @@
+decides: Whether the advice is sound.
+rules: rules/second_look.py
+takes: [beds, advice]
+gives: [verdict]
+steps:
+  - title: Look at the advice once more
+    prompt: look
+    input: look_input
+    writes: verdict

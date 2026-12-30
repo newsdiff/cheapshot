@@ -1,0 +1,31 @@
+# One test case for `cheapshot rank`. Everything in it is invented.
+case: corrected-at-the-end
+step: delivery-note
+form: new
+data: invented              # or real: then the rules on restricted input and on git work trees apply
+language: en
+input: input.json
+
+fault: >
+  The note says first that everything came and takes it back in its last sentence.
+  A reading that stops at the first sentence calls the shelves complete.
+
+# The key. The case passes when every row holds; the rows are written like the checks of step.yaml.
+expect:
+  - name: the shelves are short
+    count: lines[order_line=o1, state=short]
+    is: 1
+
+  - name: the remark says how many are missing
+    each: lines[order_line=o1]
+    must:
+      remark: {contains_any: [two, "2"]}
+
+  - name: the words quoted are those of the last sentence
+    each: lines[order_line=o1]
+    must:
+      first_words: {contains: counted}
+
+  - name: the lamps are complete
+    count: lines[order_line=o2, state=complete]
+    is: 1

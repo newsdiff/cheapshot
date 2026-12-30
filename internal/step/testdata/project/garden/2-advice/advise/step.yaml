@@ -1,0 +1,9 @@
+step: advise
+tier: judgement
+version: 1
+forms:
+  only: {prompt: [prompt.md], input: input.json}
+answer: output.json
+checks:
+  - {name: there is advice, on_fail: retry, count: 'advice', is: 1}
+  - {name: the advice is short, on_fail: retry, rule: advice_is_short}

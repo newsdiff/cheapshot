@@ -1,0 +1,30 @@
+decides: What grows in each bed.
+about: The notes of one walk through a garden, bed by bed.
+rules: rules/bed_log.py
+takes: [beds, notes, logs, last_sheet]
+gives: [logs, sheet, last_sheet]
+
+steps:
+  - title: Take out the logs of beds that are gone
+    rule: drop_lost_beds
+    writes: logs
+
+  - title: Read each bed's unread note
+    each: beds
+    only_when: the bed has an unread note
+    prompt: read-bed
+    input: read_bed_input
+    writes: readings
+
+  - title: Enter the readings into the logs
+    rule: enter_readings
+    writes: logs
+
+  - title: Print the sheet and note what is new, changed or gone
+    layout: sheet.yaml
+    input: sheet_input
+    writes: sheet
+
+  - title: Keep the sheet for the next walk
+    rule: keep_sheet
+    writes: [last_sheet]

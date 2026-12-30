@@ -1,0 +1,27 @@
+{
+ "type": "object",
+ "properties": {
+  "faults": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "item": {"type": "string"},
+     "kind": {"type": "string"},
+     "rule": {
+      "type": "object",
+      "properties": {"first_words": {"type": "string"}, "last_words": {"type": "string"}},
+      "required": ["first_words", "last_words"],
+      "additionalProperties": false
+     },
+     "about": {"type": "array", "items": {"type": "string"}},
+     "reason": {"type": "string"}
+    },
+    "required": ["item", "kind", "rule", "about", "reason"],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": ["faults"],
+ "additionalProperties": false
+}
